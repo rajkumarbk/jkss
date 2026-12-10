@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>श्री जन कल्याण माध्यमिक विद्यालय | बेशिसहर, लमजुङ्ग</title>
+  <meta name="description" content="Shree Jana Kalyan Secondary School (श्री जन कल्याण माध्यमिक विद्यालय) - Government Community School in Besishahar, Lamjung, Nepal (Grades ECD to 12)." />
+
+  <!-- Fonts: Noto Sans Devanagari + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- HTMX, Lucide Icons, App Logic & Alpine.js -->
+  <script src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="https://unpkg.com/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
+</head>
+<body x-data="schoolApp()" x-init="init()">
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-info">
+        <span class="top-bar-item">
+          <i data-lucide="landmark"></i>
+          <span x-text="$store.i18n.pick('नेपाल सरकारद्वारा स्वीकृत सामुदायिक विद्यालय • कोड: २४०११००४२', 'Govt. Approved Community School • EMIS: 240110042')"></span>
+        </span>
+        <span class="top-bar-item">
+          <i data-lucide="phone"></i>
+          <span x-text="$store.i18n.pick('०११-६६२४५८ / ९८५१२-३४५६७', '011-662458 / +977 98512-34567')"></span>
+        </span>
+        <span class="top-bar-item">
+          <i data-lucide="clock"></i>
+          <span x-text="$store.i18n.pick('आइतबार–शुक्रबार: १०:०० – ४:००', 'Sun–Fri: 10:00 AM – 4:00 PM')"></span>
+        </span>
+      </div>
+      <div class="top-bar-item">
+        <i data-lucide="map-pin"></i>
+        <span x-text="$store.i18n.pick('बेशिसहर–२, लमजुङ्ग', 'Besishahar-2, Lamjung')"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" :class="{ 'scrolled': scrolled }">
+    <div class="container nav-inner">
+      <!-- Brand -->
+      <a href="#home" class="brand">
+        <div class="brand-crest" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name" x-text="$store.i18n.pick('श्री जन कल्याण मा. वि.', 'Shree Jana Kalyan Sec. School')"></span>
+          <span class="brand-sub" x-text="$store.i18n.pick('स्था. वि.सं. २००८ • कक्षा बालविकास–१२', 'Estd. 1971 AD • Grades ECD–12')"></span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link" x-text="$store.i18n.pick('गृहपृष्ठ', 'Home')"></a>
+        <a href="#about" class="nav-link" x-text="$store.i18n.pick('परिचय', 'About')"></a>
+        <a href="#academics" class="nav-link" x-text="$store.i18n.pick('शैक्षिक तह', 'Academics')"></a>
+        <a href="#notices" class="nav-link" x-text="$store.i18n.pick('सूचना पाटी', 'Notices')"></a>
+        <a href="#faculty" class="nav-link" x-text="$store.i18n.pick('शिक्षकवृन्द', 'Faculty')"></a>
+        <a href="#gallery" class="nav-link" x-text="$store.i18n.pick('ग्यालरी', 'Gallery')"></a>
+        <a href="#contact" class="nav-link" x-text="$store.i18n.pick('सम्पर्क', 'Contact')"></a>
+      </nav>
+
+      <!-- Actions: Language Switcher + CTA + Mobile Menu -->
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn" :class="{ 'active': $store.i18n.lang === 'ne' }" @click="$store.i18n.setLang('ne')">नेपाली</button>
+          <button type="button" class="lang-btn" :class="{ 'active': $store.i18n.lang === 'en' }" @click="$store.i18n.setLang('en')">EN</button>
+        </div>
+
+        <a href="#contact" class="btn btn-crimson btn-sm desktop-cta">
+          <i data-lucide="file-plus-2" width="16" height="16"></i>
+          <span x-text="$store.i18n.pick('भर्ना आवेदन', 'Admissions')"></span>
+        </a>
+
+        <button type="button" class="mobile-menu-btn" @click="mobileMenuOpen = !mobileMenuOpen" :aria-expanded="mobileMenuOpen" aria-label="Toggle Menu">
+          <i data-lucide="menu" x-show="!mobileMenuOpen"></i>
+          <i data-lucide="x" x-show="mobileMenuOpen" x-cloak></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" x-show="mobileMenuOpen" x-transition x-cloak @click.outside="mobileMenuOpen = false">
+      <div class="mobile-nav-list">
+        <a href="#home" class="mobile-nav-link" @click="mobileMenuOpen = false" x-text="$store.i18n.pick('गृहपृष्ठ', 'Home')"></a>
+        <a href="#about" class="mobile-nav-link" @click="mobileMenuOpen = false" x-text="$store.i18n.pick('विद्यालय परिचय', 'About School')"></a>
+        <a href="#academics" class="mobile-nav-link" @click="mobileMenuOpen = false" x-text="$store.i18n.pick('शैक्षिक कार्यक्रम', 'Academics')"></a>
+        <a href="#notices" class="mobile-nav-link" @click="mobileMenuOpen = false" x-text="$store.i18n.pick('सूचना पाटी', 'Notice Board')"></a>
+        <a href="#faculty" class="mobile-nav-link" @click="mobileMenuOpen = false" x-text="$store.i18n.pick('शिक्षकवृन्द', 'Faculty')"></a>
+        <a href="#gallery" class="mobile-nav-link" @click="mobileMenuOpen = false" x-text="$store.i18n.pick('फोटो ग्यालरी', 'Photo Gallery')"></a>
+        <a href="#contact" class="mobile-nav-link" @click="mobileMenuOpen = false" x-text="$store.i18n.pick('सम्पर्क तथा भर्ना', 'Contact & Admissions')"></a>
+      </div>
+      <a href="#contact" class="btn btn-crimson" style="width:100%" @click="mobileMenuOpen = false">
+        <i data-lucide="file-plus-2" width="17" height="17"></i>
+        <span x-text="$store.i18n.pick('नयाँ भर्ना आवेदन गर्नुहोस्', 'Apply for Admission')"></span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            <span x-text="$store.i18n.pick('“गुणस्तरीय, निःशुल्क र प्रविधिमैत्री सामुदायिक शिक्षा”', '“Quality, Accessible & Tech-Enabled Community Education”')"></span>
+          </div>
+
+          <h1 class="hero-title">
+            <span x-text="$store.i18n.pick('श्री जन कल्याण', 'Shree Jana Kalyan')"></span>
+            <span class="highlight" x-text="$store.i18n.pick('माध्यमिक विद्यालय', 'Secondary School')"></span>
+          </h1>
+
+          <p class="hero-desc" x-text="$store.i18n.pick('वि.सं. २०२८ देखि बेशिसहर–७, लमजुङ्गमा समर्पित सामुदायिक विद्यालय। बालविकासदेखि कक्षा १२ सम्म नेपाली र अंग्रेजी दुवै माध्यममा आधुनिक प्रयोगशाला, पुस्तकालय र अनुभवी शिक्षकहरूद्वारा गुणस्तरीय शिक्षा प्रदान गरिन्छ।', 'Serving Besishahar-2, Lamjung since 1971 AD. Offering bilingual education from ECD to Grade 12 with modern science and computer labs, a well-stocked library, and dedicated government-certified teachers.')"></p>
+
+          <div class="hero-cta-group">
+            <a href="#contact" class="btn btn-primary">
+              <i data-lucide="user-plus" width="18" height="18"></i>
+              <span x-text="$store.i18n.pick('भर्ना तथा सोधपुछ', 'Admissions Inquiry')"></span>
+            </a>
+            <a href="#notices" class="btn btn-outline">
+              <i data-lucide="bell" width="18" height="18"></i>
+              <span x-text="$store.i18n.pick('ताजा सूचनाहरू हेर्नुहोस्', 'View Latest Notices')"></span>
+            </a>
+          </div>
+
+          <div class="hero-highlights">
+            <span class="hero-highlight-item">
+              <i data-lucide="check-circle-2"></i>
+              <span x-text="$store.i18n.pick('निःशुल्क पाठ्यपुस्तक र छात्रवृत्ति', 'Free Textbooks & Scholarships')"></span>
+            </span>
+            <span class="hero-highlight-item">
+              <i data-lucide="check-circle-2"></i>
+              <span x-text="$store.i18n.pick('विज्ञान र कम्प्युटर प्रयोगशाला', 'Science & ICT Lab')"></span>
+            </span>
+            <span class="hero-highlight-item">
+              <i data-lucide="check-circle-2"></i>
+              <span x-text="$store.i18n.pick('कक्षा ५ सम्म दिवा खाजा', 'Mid-Day Meal up to Grade 5')"></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-image-frame">
+            <img src="assets/images/campus-hero.jpg" alt="Shree Jana Kalyan Secondary School Campus in Nepal" />
+          </div>
+          <div class="hero-floating-card">
+            <div class="floating-icon">
+              <i data-lucide="award" width="22" height="22"></i>
+            </div>
+            <div>
+              <strong style="display:block; font-size:0.95rem; color:var(--navy-950);" x-text="$store.i18n.pick('९६.४% एस.ई.ई. उत्तीर्ण नतिजा', '96.4% SEE Pass Rate')"></strong>
+              <span style="font-size:0.8rem; color:var(--text-secondary);" x-text="$store.i18n.pick('बेशिसहर नगरपालिका उत्कृष्ट सामुदायिक विद्यालय', 'Top Municipal Community School')"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Statistics Strip -->
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="icon-pill navy"><i data-lucide="users" width="22" height="22"></i></div>
+          <div>
+            <div class="stat-value" x-text="$store.i18n.pick('१,२५०+', '1,250+')"></div>
+            <div class="stat-label" x-text="$store.i18n.pick('अध्ययनरत विद्यार्थी', 'Enrolled Students')"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="icon-pill crimson"><i data-lucide="graduation-cap" width="22" height="22"></i></div>
+          <div>
+            <div class="stat-value" x-text="$store.i18n.pick('४८', '48')"></div>
+            <div class="stat-label" x-text="$store.i18n.pick('दक्ष शिक्षक तथा कर्मचारी', 'Qualified Teachers & Staff')"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="icon-pill emerald"><i data-lucide="book-open-check" width="22" height="22"></i></div>
+          <div>
+            <div class="stat-value" x-text="$store.i18n.pick('ई.सी.डी.–१२', 'ECD–12')"></div>
+            <div class="stat-label" x-text="$store.i18n.pick('नेपाली र अंग्रेजी माध्यम', 'Nepali & English Medium')"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="icon-pill amber"><i data-lucide="monitor-check" width="22" height="22"></i></div>
+          <div>
+            <div class="stat-value" x-text="$store.i18n.pick('७५ वर्ष', '75 Yrs')"></div>
+            <div class="stat-label" x-text="$store.i18n.pick('शैक्षिक सेवाको गौरवपूर्ण इतिहास', 'Legacy of Public Education')"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About & Principal Message -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div>
+          <span class="eyebrow">
+            <i data-lucide="school" width="14" height="14"></i>
+            <span x-text="$store.i18n.pick('विद्यालय परिचय', 'About Our School')"></span>
+          </span>
+          <h2 class="section-title" x-text="$store.i18n.pick('समुदायको विश्वास र उज्ज्वल भविष्यको आधार', 'Trusted by the Community, Built for the Future')"></h2>
+          <p class="section-subtitle" x-text="$store.i18n.pick('श्री जन कल्याण माध्यमिक विद्यालयले विगत पाँच दशकभन्दा बढी समयदेखि स्थानीय समुदायका बालबालिकालाई सुलभ, समावेशी र जीवनोपयोगी शिक्षा प्रदान गर्दै आएको छ। आधुनिक प्रविधि र संस्कारयुक्त सिकाइ हाम्रो मुख्य विशेषता हो।', 'For over five decades, Shree Jana Kalyan Secondary School has provided inclusive, affordable, and practical education to children in our community—combining strong moral values with modern classrooms and ICT.')"></p>
+
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="icon-pill navy"><i data-lucide="flask-conical" width="20" height="20"></i></div>
+              <div>
+                <strong style="display:block; color:var(--navy-950);" x-text="$store.i18n.pick('विज्ञान तथा कम्प्युटर ल्याब', 'Science & Computer Labs')"></strong>
+                <span style="font-size:0.875rem; color:var(--text-secondary);" x-text="$store.i18n.pick('४० थान कम्प्युटर, उच्च गतिको इन्टरनेट र भौतिक/रसायन/जीव विज्ञान प्रयोगशाला।', '40 desktop computers with broadband internet and dedicated Physics, Chemistry & Biology labs.')"></span>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="icon-pill emerald"><i data-lucide="utensils" width="20" height="20"></i></div>
+              <div>
+                <strong style="display:block; color:var(--navy-950);" x-text="$store.i18n.pick('निःशुल्क शिक्षा र दिवा खाजा', 'Free Tuition & Mid-Day Meal')"></strong>
+                <span style="font-size:0.875rem; color:var(--text-secondary);" x-text="$store.i18n.pick('कक्षा १० सम्म निःशुल्क शिक्षा, पाठ्यपुस्तक र कक्षा ५ सम्म पौष्टिक दिवा खाजा।', 'Free schooling and textbooks up to Grade 10, plus nutritious daily meals up to Grade 5.')"></span>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="icon-pill amber"><i data-lucide="library" width="20" height="20"></i></div>
+              <div>
+                <strong style="display:block; color:var(--navy-950);" x-text="$store.i18n.pick('ई–पुस्तकालय र वाचनालय', 'Library & E-Learning Center')"></strong>
+                <span style="font-size:0.875rem; color:var(--text-secondary);" x-text="$store.i18n.pick('६,५००+ सन्दर्भ पुस्तक र डिजिटल अध्ययन सामग्रीको सहज उपलब्धता।', 'Over 6,500 reference books and digital learning resources available to all students.')"></span>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="icon-pill crimson"><i data-lucide="shield-check" width="20" height="20"></i></div>
+              <div>
+                <strong style="display:block; color:var(--navy-950);" x-text="$store.i18n.pick('बालमैत्री र सुरक्षित परिसर', 'Safe & Child-Friendly Campus')"></strong>
+                <span style="font-size:0.875rem; color:var(--text-secondary);" x-text="$store.i18n.pick('सिसिटिभी निगरानी, शुद्ध पिउने पानी, छात्रा मैत्री शौचालय र खेलमैदान।', 'Clean drinking water, girl-friendly sanitation, CCTV security, and spacious playground.')"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Principal Message Card -->
+        <aside class="principal-card">
+          <div class="principal-header">
+            <img src="assets/images/principal.jpg" alt="Principal Ram Prasad Sharma" class="principal-photo" />
+            <div>
+              <span class="eyebrow" style="margin-bottom:0.35rem;" x-text="$store.i18n.pick('प्रधानाध्यापकको सन्देश', 'Principal’s Message')"></span>
+              <h3 style="margin:0; font-size:1.15rem; color:var(--navy-950);" x-text="$store.i18n.pick('सूर्य बहादुर अधिकारी', 'Surya Bahadur Adhikari')"></h3>
+              <span style="font-size:0.825rem; color:var(--text-muted);" x-text="$store.i18n.pick('प्रधानाध्यापक (एम.एड., एम.ए.)', 'Principal (M.Ed., M.A.)')"></span>
+            </div>
+          </div>
+          <blockquote class="principal-quote" x-text="$store.i18n.pick('“आदरणीय अभिभावक तथा प्यारा विद्यार्थी भाइबहिनीहरू, सामुदायिक विद्यालय पनि गुणस्तर, अनुशासन र प्रविधिमा उत्कृष्ट हुन सक्छ भन्ने प्रमाण श्री जन कल्याण मा.वि. ले प्रस्तुत गर्दै आएको छ। हाम्रो लक्ष्य प्रत्येक विद्यार्थीमा सिर्जनशीलता, नैतिकता र प्रतिस्पर्धी क्षमता विकास गर्नु हो।”', '“Dear Parents and Students, Shree Jana Kalyan Secondary School stands as proof that a public community school can excel in academic quality, discipline, and modern technology. Our mission is to nurture curiosity, integrity, and confidence in every learner.”')"></blockquote>
+          <div style="margin-top:1.15rem; display:flex; align-items:center; justify-content:space-between; font-size:0.825rem; color:var(--text-muted);">
+            <span x-text="$store.i18n.pick('शिक्षक–अभिभावक सहकार्यमा समर्पित', 'Committed to Parent–School Partnership')"></span>
+            <a href="#contact" class="btn btn-ghost btn-sm" x-text="$store.i18n.pick('सम्पर्क गर्नुहोस् →', 'Get in Touch →')"></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Academics Section (HTMX Modal Details) -->
+    <section id="academics" class="section section-alt">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="eyebrow">
+            <i data-lucide="book-open" width="14" height="14"></i>
+            <span x-text="$store.i18n.pick('शैक्षिक कार्यक्रम', 'Academic Programs')"></span>
+          </span>
+          <h2 class="section-title" x-text="$store.i18n.pick('बालविकासदेखि कक्षा १२ सम्मको पाठ्यक्रम', 'Structured Learning from ECD to Grade 12')"></h2>
+          <p class="section-subtitle" x-text="$store.i18n.pick('नेपाल सरकारको राष्ट्रिय पाठ्यक्रम तथा राष्ट्रिय परीक्षा बोर्ड (NEB) अनुरूप सञ्चालित शैक्षिक तहहरू। विस्तृत जानकारीका लागि कार्डमा क्लिक गर्नुहोस्।', 'Programs aligned with the Government of Nepal Curriculum Development Centre (CDC) and National Examinations Board (NEB). Click any level to inspect curriculum details.')"></p>
+        </div>
+
+        <div class="cards-grid-4">
+          <!-- ECD - 5 -->
+          <article class="program-card">
+            <div>
+              <div class="icon-pill amber" style="margin-bottom:1rem;"><i data-lucide="sparkles" width="22" height="22"></i></div>
+              <span class="program-grade-tag" x-text="$store.i18n.pick('ई.सी.डी. – कक्षा ५', 'ECD – Grade 5')"></span>
+              <h3 x-text="$store.i18n.pick('बाल विकास र आधारभूत तह', 'ECD & Primary Level')"></h3>
+              <p x-text="$store.i18n.pick('खेल र गतिविधिमा आधारित रमाइलो सिकाइ, निःशुल्क दिवा खाजा र बालमैत्री कक्षाकोठा।', 'Activity-based joyful learning, free mid-day meals, and nurturing child-friendly classrooms.')"></p>
+            </div>
+            <button type="button"
+                    class="btn btn-outline btn-sm"
+                    hx-get="partials/program-ecd.html"
+                    hx-target="#program-modal-content"
+                    hx-swap="innerHTML"
+                    @click="programModalOpen = true">
+              <span x-text="$store.i18n.pick('पाठ्यक्रम हेर्नुहोस्', 'View Curriculum')"></span>
+              <i data-lucide="arrow-right" width="15" height="15"></i>
+            </button>
+          </article>
+
+          <!-- Grades 6 - 8 -->
+          <article class="program-card">
+            <div>
+              <div class="icon-pill navy" style="margin-bottom:1rem;"><i data-lucide="laptop" width="22" height="22"></i></div>
+              <span class="program-grade-tag" x-text="$store.i18n.pick('कक्षा ६ – ८ (BLE)', 'Grades 6 – 8 (BLE)')"></span>
+              <h3 x-text="$store.i18n.pick('उच्च आधारभूत तह', 'Upper Basic Level')"></h3>
+              <p x-text="$store.i18n.pick('नेपाली र अंग्रेजी दुवै माध्यममा विज्ञान, गणित र आधारभूत कम्प्युटर प्रयोगात्मक कक्षा।', 'Bilingual instruction in Science, Mathematics, and hands-on Computer Education for BLE readiness.')"></p>
+            </div>
+            <button type="button"
+                    class="btn btn-outline btn-sm"
+                    hx-get="partials/program-basic.html"
+                    hx-target="#program-modal-content"
+                    hx-swap="innerHTML"
+                    @click="programModalOpen = true">
+              <span x-text="$store.i18n.pick('पाठ्यक्रम हेर्नुहोस्', 'View Curriculum')"></span>
+              <i data-lucide="arrow-right" width="15" height="15"></i>
+            </button>
+          </article>
+
+          <!-- Grades 9 - 10 -->
+          <article class="program-card">
+            <div>
+              <div class="icon-pill crimson" style="margin-bottom:1rem;"><i data-lucide="award" width="22" height="22"></i></div>
+              <span class="program-grade-tag" x-text="$store.i18n.pick('कक्षा ९ – १० (SEE)', 'Grades 9 – 10 (SEE)')"></span>
+              <h3 x-text="$store.i18n.pick('माध्यमिक तह (एस.ई.ई.)', 'Secondary Level (SEE)')"></h3>
+              <p x-text="$store.i18n.pick('ऐच्छिक गणित, लेखाशास्त्र र कम्प्युटर विषयसहित नियमित प्रयोगशाला र विशेष SEE तयारी कक्षा।', 'Optional Math, Accountancy & Computer Science with regular lab practicals and SEE preparation.')"></p>
+            </div>
+            <button type="button"
+                    class="btn btn-outline btn-sm"
+                    hx-get="partials/program-secondary.html"
+                    hx-target="#program-modal-content"
+                    hx-swap="innerHTML"
+                    @click="programModalOpen = true">
+              <span x-text="$store.i18n.pick('पाठ्यक्रम हेर्नुहोस्', 'View Curriculum')"></span>
+              <i data-lucide="arrow-right" width="15" height="15"></i>
+            </button>
+          </article>
+
+          <!-- Grades 11 - 12 -->
+          <article class="program-card">
+            <div>
+              <div class="icon-pill emerald" style="margin-bottom:1rem;"><i data-lucide="graduation-cap" width="22" height="22"></i></div>
+              <span class="program-grade-tag" x-text="$store.i18n.pick('कक्षा ११ – १२ (+२)', 'Grades 11 – 12 (+2)')"></span>
+              <h3 x-text="$store.i18n.pick('उच्च माध्यमिक (+२ संकाय)', 'Plus Two (+2 Streams)')"></h3>
+              <p x-text="$store.i18n.pick('प्रातःकालीन सत्रमा विज्ञान, व्यवस्थापन र शिक्षाशास्त्र संकायका कक्षा र पूर्ण छात्रवृत्ति सुविधा।', 'Morning shift Science, Management, and Education streams with merit-based scholarships.')"></p>
+            </div>
+            <button type="button"
+                    class="btn btn-outline btn-sm"
+                    hx-get="partials/program-plustwo.html"
+                    hx-target="#program-modal-content"
+                    hx-swap="innerHTML"
+                    @click="programModalOpen = true">
+              <span x-text="$store.i18n.pick('पाठ्यक्रम हेर्नुहोस्', 'View Curriculum')"></span>
+              <i data-lucide="arrow-right" width="15" height="15"></i>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notice Board & Events (HTMX Filtered) -->
+    <section id="notices" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">
+            <i data-lucide="megaphone" width="14" height="14"></i>
+            <span x-text="$store.i18n.pick('आधिकारिक सूचना तथा कार्यक्रम', 'Official Notices & Events')"></span>
+          </span>
+          <h2 class="section-title" x-text="$store.i18n.pick('विद्यालय सूचना पाटी', 'School Notice Board')"></h2>
+          <p class="section-subtitle" x-text="$store.i18n.pick('परीक्षा तालिका, भर्ना, छात्रवृत्ति तथा विद्यालय गतिविधिहरूका ताजा सूचनाहरू।', 'Stay updated with examination schedules, admissions, scholarships, and school announcements.')"></p>
+        </div>
+
+        <div class="notices-layout">
+          <!-- Main HTMX Notice Board -->
+          <div class="notice-board-card">
+            <div class="notice-toolbar">
+              <div class="filter-tabs" role="tablist">
+                <button type="button"
+                        class="filter-tab"
+                        :class="{ 'active': noticeFilter === 'all' }"
+                        hx-get="partials/notices-all.html"
+                        hx-target="#notice-list"
+                        hx-indicator="#notice-spinner"
+                        @click="noticeFilter = 'all'"
+                        x-text="$store.i18n.pick('सबै सूचना', 'All Notices')">
+                </button>
+                <button type="button"
+                        class="filter-tab"
+                        :class="{ 'active': noticeFilter === 'exam' }"
+                        hx-get="partials/notices-exam.html"
+                        hx-target="#notice-list"
+                        hx-indicator="#notice-spinner"
+                        @click="noticeFilter = 'exam'"
+                        x-text="$store.i18n.pick('परीक्षा', 'Exams')">
+                </button>
+                <button type="button"
+                        class="filter-tab"
+                        :class="{ 'active': noticeFilter === 'admission' }"
+                        hx-get="partials/notices-admission.html"
+                        hx-target="#notice-list"
+                        hx-indicator="#notice-spinner"
+                        @click="noticeFilter = 'admission'"
+                        x-text="$store.i18n.pick('भर्ना र छात्रवृत्ति', 'Admissions')">
+                </button>
+                <button type="button"
+                        class="filter-tab"
+                        :class="{ 'active': noticeFilter === 'event' }"
+                        hx-get="partials/notices-event.html"
+                        hx-target="#notice-list"
+                        hx-indicator="#notice-spinner"
+                        @click="noticeFilter = 'event'"
+                        x-text="$store.i18n.pick('कार्यक्रम', 'Events')">
+                </button>
+              </div>
+
+              <div id="notice-spinner" class="htmx-indicator">
+                <i data-lucide="loader-2" class="spin" width="16" height="16"></i>
+                <span x-text="$store.i18n.pick('लोड हुँदैछ...', 'Loading...')"></span>
+              </div>
+            </div>
+
+            <!-- HTMX Target Container (Pre-populated with All Notices) -->
+            <div id="notice-list" class="notice-list">
+              <div class="notice-item">
+                <div>
+                  <span class="notice-badge urgent">
+                    <i data-lucide="bell-ring" width="13" height="13"></i>
+                    <span x-text="$store.i18n.pick('अत्यावश्यक सूचना', 'Urgent Notice')"></span>
+                  </span>
+                  <h4 class="notice-title" x-text="$store.i18n.pick('दोस्रो त्रैमासिक परीक्षा २०८३ को समय तालिका प्रकाशन', 'Second Terminal Examination 2083 Schedule Published')"></h4>
+                  <p class="notice-desc" x-text="$store.i18n.pick('कक्षा १ देखि १२ सम्मको दोस्रो त्रैमासिक परीक्षा मंसिर २५ गतेदेखि बिहान १०:०० बजेबाट सञ्चालन हुनेछ। प्रवेशपत्र मंसिर २२ भित्र बुझिलिनुहोला।', 'Second terminal examinations for Grades 1–12 begin on Mangsir 25 at 10:00 AM. Please collect admit cards by Mangsir 22.')"></p>
+                  <div class="notice-meta">
+                    <span><i data-lucide="calendar" width="14" height="14"></i><span x-text="$store.i18n.pick('२०८३ मंसिर १९', 'Dec 5, 2026')"></span></span>
+                    <span><i data-lucide="user-check" width="14" height="14"></i><span x-text="$store.i18n.pick('परीक्षा समिति', 'Exam Committee')"></span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="notice-item">
+                <div>
+                  <span class="notice-badge admission">
+                    <i data-lucide="graduation-cap" width="13" height="13"></i>
+                    <span x-text="$store.i18n.pick('भर्ना तथा छात्रवृत्ति', 'Admissions & Scholarship')"></span>
+                  </span>
+                  <h4 class="notice-title" x-text="$store.i18n.pick('शैक्षिक सत्र २०८४ का लागि पूर्व–भर्ना तथा जेहेनदार छात्रवृत्ति आवेदन खुला', 'Pre-Admission & Merit Scholarship Applications Open for 2084')"></h4>
+                  <p class="notice-desc" x-text="$store.i18n.pick('दलित, जनजाति, विपन्न तथा जेहेनदार विद्यार्थीहरूका लागि नेपाल सरकारको मापदण्डअनुसार निःशुल्क पाठ्यपुस्तक र छात्रवृत्ति फारम वितरण भइरहेको छ।', 'Free textbooks and scholarship forms are being distributed as per Government of Nepal norms for Dalit, Janajati, underprivileged, and meritorious students.')"></p>
+                  <div class="notice-meta">
+                    <span><i data-lucide="calendar" width="14" height="14"></i><span x-text="$store.i18n.pick('२०८३ मंसिर १५', 'Dec 1, 2026')"></span></span>
+                    <span><i data-lucide="building-2" width="14" height="14"></i><span x-text="$store.i18n.pick('विद्यालय प्रशासन', 'School Administration')"></span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="notice-item">
+                <div>
+                  <span class="notice-badge event">
+                    <i data-lucide="trophy" width="13" height="13"></i>
+                    <span x-text="$store.i18n.pick('अतिरिक्त क्रियाकलाप', 'Co-curricular Event')"></span>
+                  </span>
+                  <h4 class="notice-title" x-text="$store.i18n.pick('५५औँ वार्षिकोत्सव, अभिभावक दिवस तथा खेलकुद सप्ताह तयारी बैठक', '55th Anniversary, Parents Day & Sports Week Preparation')"></h4>
+                  <p class="notice-desc" x-text="$store.i18n.pick('शिक्षक–अभिभावक संघ र विद्यालय व्यवस्थापन समितिको संयुक्त बैठक पुस ४ गते शुक्रबार दिउँसो १:०० बजे सभाहलमा बस्नेछ।', 'Joint meeting of PTA and School Management Committee will be held on Friday, Poush 4 at 1:00 PM in the assembly hall.')"></p>
+                  <div class="notice-meta">
+                    <span><i data-lucide="calendar" width="14" height="14"></i><span x-text="$store.i18n.pick('२०८३ मंसिर १२', 'Nov 28, 2026')"></span></span>
+                    <span><i data-lucide="users" width="14" height="14"></i><span x-text="$store.i18n.pick('अभिभावक संघ', 'PTA & SMC')"></span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="notice-item">
+                <div>
+                  <span class="notice-badge exam">
+                    <i data-lucide="file-check-2" width="13" height="13"></i>
+                    <span x-text="$store.i18n.pick('एस.ई.ई. विशेष', 'SEE Notice')"></span>
+                  </span>
+                  <h4 class="notice-title" x-text="$store.i18n.pick('कक्षा १० एस.ई.ई. अतिरिक्त कोचिङ तथा प्रयोगात्मक कक्षा सञ्चालन', 'Grade 10 SEE Extra Coaching & Practical Classes')"></h4>
+                  <p class="notice-desc" x-text="$store.i18n.pick('अंग्रेजी, गणित र विज्ञान विषयका अतिरिक्त तयारी कक्षाहरू प्रत्येक दिन बिहान ८:०० देखि ९:३० बजेसम्म सञ्चालन भइरहेका छन्।', 'Special preparation classes for English, Mathematics, and Science are running daily from 8:00 AM to 9:30 AM.')"></p>
+                  <div class="notice-meta">
+                    <span><i data-lucide="calendar" width="14" height="14"></i><span x-text="$store.i18n.pick('२०८३ मंसिर ०८', 'Nov 24, 2026')"></span></span>
+                    <span><i data-lucide="book-open" width="14" height="14"></i><span x-text="$store.i18n.pick('माध्यमिक विभाग', 'Secondary Dept.')"></span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar: Upcoming Events & Quick Downloads -->
+          <div class="sidebar-stack">
+            <div class="sidebar-card">
+              <h3>
+                <i data-lucide="calendar-days" width="18" height="18" style="color:var(--crimson-600);"></i>
+                <span x-text="$store.i18n.pick('आगामी कार्यक्रमहरू', 'Upcoming Events')"></span>
+              </h3>
+
+              <div class="event-row">
+                <div class="event-date-box">
+                  <small x-text="$store.i18n.pick('मंसिर', 'MANG')"></small>
+                  <span x-text="$store.i18n.pick('२५', '25')"></span>
+                </div>
+                <div>
+                  <strong style="display:block; font-size:0.9rem; color:var(--navy-950);" x-text="$store.i18n.pick('दोस्रो त्रैमासिक परीक्षा सुरु', '2nd Terminal Exams Begin')"></strong>
+                  <span style="font-size:0.8rem; color:var(--text-muted);" x-text="$store.i18n.pick('कक्षा १ – १२ • बिहान १०:०० बजे', 'Grades 1–12 • 10:00 AM')"></span>
+                </div>
+              </div>
+
+              <div class="event-row">
+                <div class="event-date-box">
+                  <small x-text="$store.i18n.pick('पुस', 'POUSH')"></small>
+                  <span x-text="$store.i18n.pick('०४', '04')"></span>
+                </div>
+                <div>
+                  <strong style="display:block; font-size:0.9rem; color:var(--navy-950);" x-text="$store.i18n.pick('अभिभावक–शिक्षक अन्तरक्रिया', 'Parent–Teacher Interaction')"></strong>
+                  <span style="font-size:0.8rem; color:var(--text-muted);" x-text="$store.i18n.pick('विद्यालय सभाहल • दिउँसो १:०० बजे', 'School Hall • 1:00 PM')"></span>
+                </div>
+              </div>
+
+              <div class="event-row">
+                <div class="event-date-box">
+                  <small x-text="$store.i18n.pick('माघ', 'MAGH')"></small>
+                  <span x-text="$store.i18n.pick('१२', '12')"></span>
+                </div>
+                <div>
+                  <strong style="display:block; font-size:0.9rem; color:var(--navy-950);" x-text="$store.i18n.pick('५५औँ वार्षिकोत्सव तथा खेलकुद', '55th Anniversary & Sports Day')"></strong>
+                  <span style="font-size:0.8rem; color:var(--text-muted);" x-text="$store.i18n.pick('विद्यालय प्राङ्गण • दिनभर', 'Campus Ground • Full Day')"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sidebar-card">
+              <h3>
+                <i data-lucide="folder-down" width="18" height="18" style="color:var(--navy-800);"></i>
+                <span x-text="$store.i18n.pick('उपयोगी डाउनलोड', 'Quick Downloads')"></span>
+              </h3>
+              <a href="#contact" class="download-link">
+                <span x-text="$store.i18n.pick('नयाँ भर्ना आवेदन फारम (२०८४)', 'Admission Form (2084 BS)')"></span>
+                <i data-lucide="download" width="16" height="16"></i>
+              </a>
+              <a href="#notices" class="download-link">
+                <span x-text="$store.i18n.pick('वार्षिक शैक्षिक पात्रो २०८३', 'Academic Calendar 2083 BS')"></span>
+                <i data-lucide="download" width="16" height="16"></i>
+              </a>
+              <a href="#notices" class="download-link">
+                <span x-text="$store.i18n.pick('छात्रवृत्ति निर्देशिका फारम', 'Scholarship Guideline Form')"></span>
+                <i data-lucide="download" width="16" height="16"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faculty Section -->
+    <section id="faculty" class="section section-alt">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="eyebrow">
+            <i data-lucide="users" width="14" height="14"></i>
+            <span x-text="$store.i18n.pick('अनुभवी शिक्षकवृन्द', 'Dedicated Faculty')"></span>
+          </span>
+          <h2 class="section-title" x-text="$store.i18n.pick('विभागीय प्रमुख तथा वरिष्ठ शिक्षकहरू', 'Department Heads & Senior Teachers')"></h2>
+          <p class="section-subtitle" x-text="$store.i18n.pick('शिक्षक सेवा आयोगबाट स्थायी तथा तालिमप्राप्त विषय विशेषज्ञ शिक्षकहरूको समर्पित टोली।', 'Government-licensed, trained, and experienced subject specialists dedicated to student growth.')"></p>
+        </div>
+
+        <div class="cards-grid-4">
+          <div class="faculty-card">
+            <div class="faculty-avatar">सी</div>
+            <h3 class="faculty-name" x-text="$store.i18n.pick('सीता देवी अधिकारी', 'Sita Devi Adhikari')"></h3>
+            <div class="faculty-role" x-text="$store.i18n.pick('सहायक प्रधानाध्यापक • नेपाली', 'Vice Principal • Nepali')"></div>
+            <div class="faculty-qual" x-text="$store.i18n.pick('एम.ए., बी.एड. • २२ वर्ष अनुभव', 'M.A., B.Ed. • 22 Yrs Exp.')"></div>
+          </div>
+
+          <div class="faculty-card">
+            <div class="faculty-avatar">ह</div>
+            <h3 class="faculty-name" x-text="$store.i18n.pick('हरि बहादुर तामाङ', 'Hari Bahadur Tamang')"></h3>
+            <div class="faculty-role" x-text="$store.i18n.pick('विज्ञान विभाग प्रमुख', 'Head of Science Dept.')"></div>
+            <div class="faculty-qual" x-text="$store.i18n.pick('एम.एस्सी. (भौतिकशास्त्र) • १५ वर्ष', 'M.Sc. Physics • 15 Yrs Exp.')"></div>
+          </div>
+
+          <div class="faculty-card">
+            <div class="faculty-avatar">क</div>
+            <h3 class="faculty-name" x-text="$store.i18n.pick('कमला श्रेष्ठ', 'Kamala Shrestha')"></h3>
+            <div class="faculty-role" x-text="$store.i18n.pick('गणित तथा +२ संयोजक', 'Mathematics & +2 Coordinator')"></div>
+            <div class="faculty-qual" x-text="$store.i18n.pick('एम.एड. (गणित) • १८ वर्ष अनुभव', 'M.Ed. Mathematics • 18 Yrs Exp.')"></div>
+          </div>
+
+          <div class="faculty-card">
+            <div class="faculty-avatar">ब</div>
+            <h3 class="faculty-name" x-text="$store.i18n.pick('बिकास गुरूङ', 'Bikash Gurung')"></h3>
+            <div class="faculty-role" x-text="$store.i18n.pick('अंग्रेजी र आई.सी.टी. प्रमुख', 'English & ICT Lead')"></div>
+            <div class="faculty-qual" x-text="$store.i18n.pick('एम.ए., बी.सी.ए. • १० वर्ष अनुभव', 'M.A., BCA • 10 Yrs Exp.')"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="eyebrow">
+            <i data-lucide="camera" width="14" height="14"></i>
+            <span x-text="$store.i18n.pick('विद्यालय झलक', 'Campus Life')"></span>
+          </span>
+          <h2 class="section-title" x-text="$store.i18n.pick('फोटो ग्यालरी', 'Photo Gallery')"></h2>
+          <p class="section-subtitle" x-text="$store.i18n.pick('हाम्रो विद्यालय भवन, स्मार्ट कक्षाकोठा तथा प्रयोगात्मक प्रयोगशालाका केही झलकहरू।', 'Glimpses of our school campus, interactive classrooms, and science & computer laboratories.')"></p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-card" @click="openLightbox('assets/images/campus-hero.jpg', 'विद्यालय मुख्य भवन र प्राङ्गण', 'Main School Building & Courtyard')">
+            <div class="gallery-img-wrap">
+              <img src="assets/images/campus-hero.jpg" alt="School Campus Building" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <strong x-text="$store.i18n.pick('मुख्य विद्यालय भवन र प्राङ्गण', 'Main Building & Courtyard')"></strong>
+              <i data-lucide="zoom-in" width="18" height="18" style="color:var(--text-muted);"></i>
+            </div>
+          </div>
+
+          <div class="gallery-card" @click="openLightbox('assets/images/classroom.jpg', 'अन्तर्क्रियात्मक कक्षाकोठामा अध्ययनरत विद्यार्थीहरू', 'Students in Interactive Classroom')">
+            <div class="gallery-img-wrap">
+              <img src="assets/images/classroom.jpg" alt="Students in Classroom" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <strong x-text="$store.i18n.pick('अन्तर्क्रियात्मक शिक्षण सिकाइ', 'Interactive Classroom Learning')"></strong>
+              <i data-lucide="zoom-in" width="18" height="18" style="color:var(--text-muted);"></i>
+            </div>
+          </div>
+
+          <div class="gallery-card" @click="openLightbox('assets/images/science-lab.jpg', 'आधुनिक विज्ञान तथा कम्प्युटर प्रयोगशाला', 'Modern Science & Computer Lab')">
+            <div class="gallery-img-wrap">
+              <img src="assets/images/science-lab.jpg" alt="Science and Computer Lab" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <strong x-text="$store.i18n.pick('विज्ञान तथा कम्प्युटर प्रयोगशाला', 'Science & ICT Laboratory')"></strong>
+              <i data-lucide="zoom-in" width="18" height="18" style="color:var(--text-muted);"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Admission Inquiry Section -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">
+            <i data-lucide="send" width="14" height="14"></i>
+            <span x-text="$store.i18n.pick('सम्पर्क तथा भर्ना', 'Contact & Admissions')"></span>
+          </span>
+          <h2 class="section-title" x-text="$store.i18n.pick('भर्ना सोधपुछ वा सन्देश पठाउनुहोस्', 'Admission Inquiry & Contact')"></h2>
+          <p class="section-subtitle" x-text="$store.i18n.pick('नयाँ भर्ना, छात्रवृत्ति वा विद्यालयसम्बन्धी कुनै पनि जानकारीका लागि हामीलाई सम्पर्क गर्नुहोस्।', 'Reach out to our administrative office for new admissions, scholarships, or general inquiries.')"></p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Info Card -->
+          <div class="contact-info-card">
+            <div>
+              <h3 style="margin:0 0 0.5rem; font-size:1.35rem;" x-text="$store.i18n.pick('श्री जन कल्याण माध्यमिक विद्यालय', 'Shree Jana Kalyan Secondary School')"></h3>
+              <p style="margin:0 0 1.75rem; color:rgba(255,255,255,0.75); font-size:0.925rem;" x-text="$store.i18n.pick('बेशिसहर नगरपालिका–२, लमजुङ्ग, गण्डकी प्रदेश', 'Besishahar Municipality-2, Lamjung, Gandaki Province, Nepal')"></p>
+
+              <div style="display:grid; gap:1.15rem;">
+                <div class="contact-row">
+                  <div class="contact-icon"><i data-lucide="phone" width="18" height="18"></i></div>
+                  <div>
+                    <small style="display:block; color:rgba(255,255,255,0.65);" x-text="$store.i18n.pick('कार्यालय फोन', 'Office Phone')"></small>
+                    <strong x-text="$store.i18n.pick('०११-६६२४५८, ९८५१२-३४५६७', '011-662458, +977 98512-34567')"></strong>
+                  </div>
+                </div>
+                <div class="contact-row">
+                  <div class="contact-icon"><i data-lucide="mail" width="18" height="18"></i></div>
+                  <div>
+                    <small style="display:block; color:rgba(255,255,255,0.65);" x-text="$store.i18n.pick('इमेल ठेगाना', 'Email Address')"></small>
+                    <strong>info@janakalyanschool.edu.np</strong>
+                  </div>
+                </div>
+                <div class="contact-row">
+                  <div class="contact-icon"><i data-lucide="clock" width="18" height="18"></i></div>
+                  <div>
+                    <small style="display:block; color:rgba(255,255,255,0.65);" x-text="$store.i18n.pick('कार्यालय समय', 'Office Hours')"></small>
+                    <strong x-text="$store.i18n.pick('आइतबार–शुक्रबार (१०:०० – ४:००)', 'Sunday–Friday (10:00 AM – 4:00 PM)')"></strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="padding-top:1.25rem; border-top:1px solid rgba(255,255,255,0.14); font-size:0.85rem; color:rgba(255,255,255,0.75);">
+              <span x-text="$store.i18n.pick('सार्वजनिक बिदा र शनिबार विद्यालय बन्द रहनेछ।', 'Closed on Saturdays and Government Public Holidays.')"></span>
+            </div>
+          </div>
+
+          <!-- Alpine.js Admission Inquiry Form -->
+          <div class="form-card">
+            <template x-if="admissionSubmitted">
+              <div class="alert-success">
+                <i data-lucide="check-circle-2" width="24" height="24" style="flex-shrink:0;"></i>
+                <div>
+                  <strong style="display:block; margin-bottom:0.25rem;" x-text="$store.i18n.pick('तपाईंको सोधपुछ सफलतापूर्वक प्राप्त भयो!', 'Your Inquiry Has Been Received!')"></strong>
+                  <p style="margin:0 0 1rem; font-size:0.9rem;" x-text="$store.i18n.pick('हाम्रो विद्यालय प्रशासनले छिट्टै तपाईंको फोन नम्बरमा सम्पर्क गर्नेछ। धन्यवाद!', 'Our school administration will contact you shortly on the provided phone number. Thank you!')"></p>
+                  <button type="button" class="btn btn-outline btn-sm" @click="resetForm()" x-text="$store.i18n.pick('अर्को आवेदन पठाउनुहोस्', 'Submit Another Inquiry')"></button>
+                </div>
+              </div>
+            </template>
+
+            <form x-show="!admissionSubmitted" @submit.prevent="submitAdmission()" class="form-grid">
+              <div class="form-field">
+                <label for="studentName" x-text="$store.i18n.pick('विद्यार्थीको पूरा नाम *', 'Student Full Name *')"></label>
+                <input id="studentName" type="text" class="form-control" required x-model="form.studentName" :placeholder="$store.i18n.pick('उदा. आरव खड्का', 'e.g. Aarav Khadka')" />
+              </div>
+
+              <div class="form-field">
+                <label for="guardianName" x-text="$store.i18n.pick('अभिभावकको नाम', 'Parent / Guardian Name')"></label>
+                <input id="guardianName" type="text" class="form-control" x-model="form.guardianName" :placeholder="$store.i18n.pick('उदा. रमेश खड्का', 'e.g. Ramesh Khadka')" />
+              </div>
+
+              <div class="form-field">
+                <label for="phone" x-text="$store.i18n.pick('सम्पर्क मोबाइल नम्बर *', 'Mobile Number *')"></label>
+                <input id="phone" type="tel" class="form-control" required x-model="form.phone" :placeholder="$store.i18n.pick('९८XXXXXXXX', '98XXXXXXXX')" />
+              </div>
+
+              <div class="form-field">
+                <label for="grade" x-text="$store.i18n.pick('भर्ना हुन चाहेको कक्षा', 'Grade Applying For')"></label>
+                <select id="grade" class="form-control" x-model="form.grade">
+                  <option value="ECD" x-text="$store.i18n.pick('बाल विकास (ECD)', 'Early Childhood (ECD)')"></option>
+                  <option value="1-5" x-text="$store.i18n.pick('कक्षा १ – ५', 'Grades 1 – 5')"></option>
+                  <option value="6" x-text="$store.i18n.pick('कक्षा ६ – ८', 'Grades 6 – 8')"></option>
+                  <option value="9" x-text="$store.i18n.pick('कक्षा ९ – १०', 'Grades 9 – 10')"></option>
+                  <option value="11-sci" x-text="$store.i18n.pick('कक्षा ११ (+२ विज्ञान)', 'Grade 11 (+2 Science)')"></option>
+                  <option value="11-mgmt" x-text="$store.i18n.pick('कक्षा ११ (+२ व्यवस्थापन / शिक्षा)', 'Grade 11 (+2 Mgmt / Edu)')"></option>
+                </select>
+              </div>
+
+              <div class="form-field full">
+                <label for="message" x-text="$store.i18n.pick('सन्देश वा जिज्ञासा', 'Message or Question')"></label>
+                <textarea id="message" rows="3" class="form-control" x-model="form.message" :placeholder="$store.i18n.pick('भर्ना, छात्रवृत्ति वा माध्यमसम्बन्धी जिज्ञासा लेख्नुहोस्...', 'Write your question about admissions, scholarships, or medium...')"></textarea>
+              </div>
+
+              <div class="form-field full">
+                <button type="submit" class="btn btn-primary" style="width:100%;">
+                  <i data-lucide="send" width="17" height="17"></i>
+                  <span x-text="$store.i18n.pick('आवेदन / सन्देश पठाउनुहोस्', 'Submit Inquiry')"></span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:0.85rem;">
+            <div class="brand-crest">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-name" style="color:#ffffff;" x-text="$store.i18n.pick('श्री जन कल्याण माध्यमिक विद्यालय', 'Shree Jana Kalyan Secondary School')"></span>
+              <span class="brand-sub" style="color:rgba(255,255,255,0.65);" x-text="$store.i18n.pick('बेशिसहर–२, लमजुङ्ग, नेपाल', 'Besishahar-2, Lamjung, Nepal')"></span>
+            </div>
+          </div>
+          <p style="font-size:0.875rem; max-width:44ch; margin:0;" x-text="$store.i18n.pick('“असतो मा सद्गमय” — समाज रूपान्तरणका लागि गुणस्तरीय र मूल्यमा आधारित सामुदायिक शिक्षा।', 'Inclusive, transparent, and quality-driven public secondary education serving our community since 1971 AD.')"></p>
+        </div>
+
+        <div>
+          <h4 class="footer-title" x-text="$store.i18n.pick('द्रुत लिङ्कहरू', 'Quick Links')"></h4>
+          <ul class="footer-links">
+            <li><a href="#about" x-text="$store.i18n.pick('विद्यालय परिचय', 'About School')"></a></li>
+            <li><a href="#academics" x-text="$store.i18n.pick('शैक्षिक कार्यक्रम', 'Academic Programs')"></a></li>
+            <li><a href="#notices" x-text="$store.i18n.pick('सूचना पाटी', 'Notice Board')"></a></li>
+            <li><a href="#faculty" x-text="$store.i18n.pick('शिक्षकवृन्द', 'Faculty')"></a></li>
+            <li><a href="#contact" x-text="$store.i18n.pick('भर्ना तथा सम्पर्क', 'Admissions & Contact')"></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title" x-text="$store.i18n.pick('सरकारी शैक्षिक पोर्टलहरू', 'Official Education Portals')"></h4>
+          <ul class="footer-links">
+            <li><a href="https://moest.gov.np" target="_blank" rel="noopener" x-text="$store.i18n.pick('शिक्षा, विज्ञान तथा प्रविधि मन्त्रालय (MOEST)', 'Ministry of Education (MOEST)')"></a></li>
+            <li><a href="https://neb.gov.np" target="_blank" rel="noopener" x-text="$store.i18n.pick('राष्ट्रिय परीक्षा बोर्ड (NEB)', 'National Examinations Board (NEB)')"></a></li>
+            <li><a href="https://moecdc.gov.np" target="_blank" rel="noopener" x-text="$store.i18n.pick('पाठ्यक्रम विकास केन्द्र (CDC)', 'Curriculum Development Centre (CDC)')"></a></li>
+            <li><a href="https://see.gov.np" target="_blank" rel="noopener" x-text="$store.i18n.pick('परीक्षा नियन्त्रण कार्यालय (SEE)', 'Office of the Controller of Exams (SEE)')"></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span x-text="$store.i18n.pick('© २०८३ श्री जन कल्याण माध्यमिक विद्यालय। सर्वाधिकार सुरक्षित।', '© 2026 Shree Jana Kalyan Secondary School. All rights reserved.')"></span>
+        <span x-text="$store.i18n.pick('नमुना वेबसाइट (डेमो जानकारी तथा तस्बिरहरू)', 'Demo Website (Placeholder Info & Photos)')"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- HTMX Program Curriculum Modal -->
+  <div class="modal-backdrop" x-show="programModalOpen" x-transition.opacity x-cloak @keydown.escape.window="programModalOpen = false" @click.self="programModalOpen = false">
+    <div class="modal-panel" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" @click="programModalOpen = false" aria-label="Close modal">
+        <i data-lucide="x" width="18" height="18"></i>
+      </button>
+      <div id="program-modal-content">
+        <div style="display:flex; align-items:center; gap:0.6rem; color:var(--text-muted); padding:1.5rem 0;">
+          <i data-lucide="loader-2" class="spin" width="18" height="18"></i>
+          <span x-text="$store.i18n.pick('पाठ्यक्रम विवरण लोड हुँदैछ...', 'Loading curriculum details...')"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="modal-backdrop" x-show="lightboxOpen" x-transition.opacity x-cloak @keydown.escape.window="lightboxOpen = false" @click.self="lightboxOpen = false">
+    <div class="modal-panel" style="max-width:780px; padding:1rem;" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" @click="lightboxOpen = false" aria-label="Close lightbox">
+        <i data-lucide="x" width="18" height="18"></i>
+      </button>
+      <img :src="lightboxImg" :alt="lightboxCaption" style="width:100%; border-radius:var(--radius-md); max-height:70vh; object-fit:contain;" />
+      <p style="margin:0.85rem 0 0.2rem; font-weight:700; text-align:center; color:var(--navy-950);" x-text="lightboxCaption"></p>
+    </div>
+  </div>
+
+</body>
+</html>
